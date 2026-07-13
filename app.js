@@ -187,17 +187,19 @@ weeks.forEach((week) => {
 });
 
 const cycleSlots = {
-  A: [
-    {id:"A-Tue-P1",day:"Tuesday",period:"P1",time:"8:40am–9:20am"},
-    {id:"A-Tue-P2",day:"Tuesday",period:"P2",time:"9:21am–10:01am"},
-    {id:"A-Fri-P4",day:"Friday",period:"P4",time:"11:19am–11:59am"}
-  ],
   B: [
-    {id:"B-Mon-P6",day:"Monday",period:"P6",time:"12:27pm–1:07pm"},
-    {id:"B-Mon-P7",day:"Monday",period:"P7",time:"1:48pm–2:28pm"},
-    {id:"B-Wed-P1",day:"Wednesday",period:"P1",time:"8:40am–9:20am"},
-    {id:"B-Wed-P2",day:"Wednesday",period:"P2",time:"9:21am–10:01am"},
-    {id:"B-Thu-P3",day:"Thursday",period:"P3",time:"10:02am–10:42am"}
+    {id:"B-Tue-P1",day:"Tuesday",period:"P1",time:"8:40am–9:20am"},
+    {id:"B-Tue-P2",day:"Tuesday",period:"P2",time:"9:21am–10:01am"},
+    {id:"B-Wed-P7",day:"Wednesday",period:"P7",time:"1:48pm–2:28pm"},
+    {id:"B-Wed-P8",day:"Wednesday",period:"P8",time:"2:29pm–3:10pm"},
+    {id:"B-Fri-P4",day:"Friday",period:"P4",time:"11:19am–11:59am"}
+  ],
+  A: [
+    {id:"A-Mon-P6",day:"Monday",period:"P6",time:"12:27pm–1:07pm"},
+    {id:"A-Mon-P7",day:"Monday",period:"P7",time:"1:48pm–2:28pm"},
+    {id:"A-Wed-P1",day:"Wednesday",period:"P1",time:"8:40am–9:20am"},
+    {id:"A-Wed-P2",day:"Wednesday",period:"P2",time:"9:21am–10:01am"},
+    {id:"A-Thu-P3",day:"Thursday",period:"P3",time:"10:02am–10:42am"}
   ]
 }
 
@@ -298,7 +300,7 @@ function populateBlocks(){
   blockSelect.innerHTML="";
   const items=[];
   if(week.id===1){
-    items.push({id:"A-Monday-none",day:"Monday",period:"—",time:"No scheduled teaching period",mode:"none",teacher:"none"});
+    items.push({id:"B-Monday-none",day:"Monday",period:"—",time:"No scheduled teaching period",mode:"none",teacher:"none"});
   }
   items.push(...slotsForWeek(week));
   items.forEach(b=>{
@@ -357,7 +359,7 @@ function renderSupervisorCard(key,s){
 function render(){
   const week=weeks.find(w=>String(w.id)===weekSelect.value)||weeks[0];
   const blocks=[];
-  if(week.id===1) blocks.push({id:"A-Monday-none",day:"Monday",period:"—",time:"No scheduled teaching period",mode:"none",teacher:"none"});
+  if(week.id===1) blocks.push({id:"B-Monday-none",day:"Monday",period:"—",time:"No scheduled teaching period",mode:"none",teacher:"none"});
   blocks.push(...slotsForWeek(week));
   const block=blocks.find(b=>b.id===blockSelect.value)||blocks[0];
 
