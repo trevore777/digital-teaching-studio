@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Teaching Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <div class="eyebrow">KINGS DIGITAL TECHNOLOGIES STUDIO</div>
+      <h1>Digital Teaching Studio</h1>
+      <p>Parallel Year 10 and Year 11 lesson delivery with teacher and learning-supervisor views.</p>
+    </div>
+    <div class="header-actions">
+      <button id="todayBtn" class="btn secondary">Today</button>
+      <button id="printBtn" class="btn">Print lesson</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="sidebar">
+      <section class="panel">
+        <label for="weekSelect">Teaching week</label>
+        <select id="weekSelect"></select>
+
+        <label for="blockSelect">Lesson block</label>
+        <select id="blockSelect"></select>
+      </section>
+
+      <section class="panel compact">
+        <h3>Current sprint</h3>
+        <div id="sprintSummary"></div>
+      </section>
+
+      <section class="panel compact">
+        <h3>Quick views</h3>
+        <button class="nav-btn active" data-view="today">Today</button>
+        <button class="nav-btn" data-view="fortnight">Fortnight overview</button>
+        <button class="nav-btn" data-view="term">9-week term calendar</button>
+        <button class="nav-btn" data-view="relief">Learning supervisor</button>
+        <button class="nav-btn" data-view="curriculum">Curriculum map</button>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div id="todayView" class="view active">
+        <div class="date-strip">
+          <div>
+            <div id="weekLabel" class="eyebrow dark"></div>
+            <h2 id="blockTitle"></h2>
+            <p id="blockMeta"></p>
+          </div>
+          <span id="modePill" class="pill"></span>
+        </div>
+
+        <div class="parallel-grid">
+          <article class="lesson-card teacher-card">
+            <div class="card-kicker">YOU TEACH</div>
+            <h2 id="teacherClass"></h2>
+            <h3 id="teacherTopic"></h3>
+
+            <div class="lesson-section">
+              <h4>Learning intention</h4>
+              <p id="teacherLI"></p>
+            </div>
+            <div class="lesson-section">
+              <h4>Success criteria</h4>
+              <ul id="teacherSC"></ul>
+            </div>
+            <div class="lesson-section">
+              <h4>Lesson sequence</h4>
+              <ol id="teacherSequence"></ol>
+            </div>
+            <div class="lesson-section">
+              <h4>TLAP learning objectives</h4>
+              <ul id="tlapObjectives"></ul>
+            </div>
+            <div class="lesson-section">
+              <h4>Nelson resource menu</h4>
+              <ul id="tlapResources"></ul>
+            </div>
+            <div class="lesson-section">
+              <h4>Formative assessment</h4>
+              <p id="tlapAssessment"></p>
+            </div>
+            <div class="lesson-section">
+              <h4>Assessment / extra notes</h4>
+              <p id="tlapNotes"></p>
+            </div>
+            <div class="lesson-section">
+              <h4>Resources</h4>
+              <div id="teacherResources" class="resource-list"></div>
+            </div>
+            <div class="lesson-section">
+              <h4>Exit ticket</h4>
+              <p id="teacherExit"></p>
+            </div>
+          </article>
+
+          <article class="lesson-card supervisor-card">
+            <div class="card-kicker">LEARNING SUPERVISOR</div>
+            <h2 id="supervisorClass"></h2>
+            <h3 id="supervisorTopic"></h3>
+
+            <div class="notice">
+              No new content is introduced in this lesson. Students complete structured independent work.
+            </div>
+
+            <div class="lesson-section">
+              <h4>Student checklist</h4>
+              <ul id="supervisorTasks" class="checklist"></ul>
+            </div>
+            <div class="lesson-section">
+              <h4>Expected evidence</h4>
+              <p id="supervisorEvidence"></p>
+            </div>
+            <div class="lesson-section">
+              <h4>If students finish early</h4>
+              <p id="supervisorExtension"></p>
+            </div>
+            <div class="lesson-section">
+              <h4>Supervisor notes</h4>
+              <p id="supervisorNotes"></p>
+            </div>
+          </article>
+        </div>
+
+        <section class="panel notes-panel">
+          <div class="notes-head">
+            <div>
+              <div class="eyebrow dark">TEACHER NOTES</div>
+              <h3>Lesson adjustments</h3>
+            </div>
+            <span id="saveState">Saved locally</span>
+          </div>
+          <textarea id="lessonNotes" placeholder="Record changes, students requiring follow-up, resources to update, or substitute feedback."></textarea>
+        </section>
+      </div>
+
+      <div id="fortnightView" class="view">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow dark">MASTER SCHEDULE</div>
+            <h2>Parallel fortnight plan</h2>
+          </div>
+        </div>
+        <div id="fortnightTableWrap"></div>
+      </div>
+
+      <div id="termView" class="view">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow dark">TERM 3 — 2026</div>
+            <h2>Nine-week teaching calendar</h2>
+            <p>Actual dates are shown together with the continuing Week A / Week B reference.</p>
+          </div>
+        </div>
+        <div id="termCalendar"></div>
+      </div>
+
+      <div id="reliefView" class="view">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow dark">SIMPLIFIED MODE</div>
+            <h2>Learning supervisor instructions</h2>
+          </div>
+        </div>
+        <article class="relief-sheet">
+          <h2 id="reliefClass"></h2>
+          <h3 id="reliefTopic"></h3>
+          <div class="relief-grid">
+            <section>
+              <h4>Do now</h4>
+              <p>Students open the relevant Companion App lesson and begin the checklist below.</p>
+            </section>
+            <section>
+              <h4>Teacher location</h4>
+              <p id="reliefTeacherLocation"></p>
+            </section>
+          </div>
+          <h4>Required tasks</h4>
+          <ul id="reliefTasks" class="checklist large"></ul>
+          <h4>Evidence students must produce</h4>
+          <p id="reliefEvidence"></p>
+          <h4>Important</h4>
+          <p id="reliefNotes"></p>
+        </article>
+      </div>
+
+      <div id="curriculumView" class="view">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow dark">TERM 3 ALIGNMENT</div>
+            <h2>Year 10 and Year 11 curriculum map</h2>
+          </div>
+        </div>
+        <div id="curriculumGrid" class="curriculum-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
